@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72" role="img" aria-label="Антония">
+  <defs>
+    <style>
+      .word{font: 800 36px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial; letter-spacing: .2px;}
+      .tag{font: 600 14px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial; letter-spacing: .2px;}
+    </style>
+  </defs>
+
+  <!-- Stricter sun+smile mark (monoline, geometric) -->
+  <g transform="translate(10,10)" fill="none" stroke="#F2C14E" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="22" cy="22" r="14" stroke-width="3.5"/>
+    <path d="M16.2 23.2c2.3 3.2 9.3 3.2 11.6 0" stroke-width="3.5"/>
+    <g stroke-width="3">
+      <path d="M22 2v6"/>
+      <path d="M22 36v6"/>
+      <path d="M2 22h6"/>
+      <path d="M36 22h6"/>
+      <path d="M7.5 7.5l4.5 4.5"/>
+      <path d="M32 32l4.5 4.5"/>
+      <path d="M36.5 7.5L32 12"/>
+      <path d="M12 32l-4.5 4.5"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="70" y="40" class="word" fill="#E24B4B">Антония</text>
+  <!-- B2B descriptor -->
+  <text x="72" y="60" class="tag" fill="#6B7280">Клининг для бизнеса • Минск</text>
+</svg>
