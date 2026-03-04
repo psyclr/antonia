@@ -27,6 +27,5 @@
 
   <text x="118" y="40" class="word" fill="#E24B4B">ния</text>
 
-  <text x="308" y="58" class="tag" fill="#6B7280" text-anchor="end">Клининг для бизнеса</text>
-  <text x="308" y="70" class="tag" fill="#6B7280" text-anchor="end">Уборка с улыбкой</text>
+  <text x="308" y="62" class="tag" fill="#6B7280" text-anchor="end">Уборка с улыбкой</text>
 </svg>
