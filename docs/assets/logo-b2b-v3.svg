@@ -27,5 +27,5 @@
 
   <text x="118" y="40" class="word" fill="#E24B4B">ния</text>
 
-  <text x="308" y="62" class="tag" fill="#6B7280" text-anchor="end">Уборка с улыбкой</text>
+  <text x="100" y="62" class="tag" fill="#6B7280">Уборка с улыбкой</text>
 </svg>
