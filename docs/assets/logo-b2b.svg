@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="72" viewBox="0 0 340 72" role="img" aria-label="Антония">
+  <defs>
+    <style>
+      .word{font: 800 36px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial; letter-spacing: .5px;}
+      .tag{font: 600 14px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial; letter-spacing: .2px;}
+    </style>
+  </defs>
+
+  <!-- Mark: minimal sun + smile (brand continuity) -->
+  <g transform="translate(8,10)">
+    <circle cx="22" cy="22" r="14" fill="none" stroke="#F5C84B" stroke-width="4" />
+    <!-- smile -->
+    <path d="M15 23c2.5 4 11.5 4 14 0" fill="none" stroke="#F5C84B" stroke-width="4" stroke-linecap="round" />
+    <!-- rays -->
+    <g stroke="#F5C84B" stroke-width="3" stroke-linecap="round">
+      <path d="M22 2v6"/>
+      <path d="M22 36v6"/>
+      <path d="M2 22h6"/>
+      <path d="M36 22h6"/>
+      <path d="M7.5 7.5l4.5 4.5"/>
+      <path d="M32 32l4.5 4.5"/>
+      <path d="M36.5 7.5L32 12"/>
+      <path d="M12 32l-4.5 4.5"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="64" y="40" class="word" fill="#E24B4B">Антония</text>
+  <!-- B2B descriptor (replaces the very casual tagline) -->
+  <text x="66" y="60" class="tag" fill="#9AA7B2">Клининг для бизнеса • Минск</text>
+</svg>
