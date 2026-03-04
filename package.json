@@ -1,0 +1,20 @@
+{
+  "name": "antonia-mvp",
+  "version": "1.0.0",
+  "description": "MVP redesign skeleton for Antonia (B2B cleaning, Minsk).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}
