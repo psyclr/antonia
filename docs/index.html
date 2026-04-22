@@ -1,95 +1,813 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Антония — клининг для бизнеса в Минске</title>
   <meta name="description" content="Клининг для офисов и коммерческих объектов в Минске. Договор, контроль качества, запуск за 24–48 часов." />
+  <style>
+    :root {
+      --bg: #f7f4f1;
+      --white: #ffffff;
+      --text: #2c2423;
+      --muted: #6e6665;
+      --bordo: #7a1e2c;
+      --bordo-dark: #5f1621;
+      --gold: #e2a928;
+      --line: #eadfda;
+      --shadow: 0 10px 30px rgba(72, 27, 35, 0.08);
+      --radius: 18px;
+      --container: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header {
+      background: rgba(247, 244, 241, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(122, 30, 44, 0.08);
+    }
+
+    .nav {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo img {
+      height: 82px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .footer-logo-wrap {
+      display: inline-block;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 16px;
+    }
+
+    .footer-logo-wrap img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 38px;
+      align-items: center;
+      color: #2b2322;
+      font-size: 18px;
+    }
+
+    nav a:hover { color: var(--bordo); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 0;
+      cursor: pointer;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--bordo);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--bordo-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--bordo);
+      border: 1.5px solid var(--bordo);
+      padding: 12px 22px;
+      font-size: 17px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bordo);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost .arrow { color: var(--gold); }
+
+    .btn .arrow { color: var(--gold); font-size: 24px; line-height: 1; }
+
+    .hero {
+      padding: 34px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 32px 8px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--gold);
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: var(--gold);
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 4vw, 58px);
+      line-height: 1.05;
+      color: var(--bordo);
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0 0 34px;
+      font-size: 22px;
+      color: #4a4140;
+    }
+
+    .hero-media {
+      min-height: 560px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin: 8px 0 30px;
+      color: var(--bordo);
+      font-size: clamp(34px, 3vw, 48px);
+      text-align: center;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      width: 72px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.8;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: transparent;
+    }
+
+    .service {
+      padding: 12px 34px 6px;
+      text-align: center;
+      position: relative;
+    }
+
+    .service + .service::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20px;
+      bottom: 20px;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .icon {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 18px;
+      border: 2px solid var(--bordo);
+      color: var(--bordo);
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    .service h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #251f1e;
+    }
+
+    .service p {
+      margin: 0 auto;
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .why {
+      display: grid;
+      grid-template-columns: 0.95fr 1.2fr;
+      gap: 34px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .why-list {
+      display: grid;
+      gap: 24px;
+    }
+
+    .why-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+      font-size: 22px;
+      color: #302726;
+    }
+
+    .why-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .why-media {
+      min-height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+
+    .form-wrap {
+      margin-top: 30px;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid rgba(122, 30, 44, 0.06);
+    }
+
+    .form-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+      color: var(--bordo);
+      font-size: clamp(32px, 2.6vw, 44px);
+      margin: 0 0 26px;
+    }
+
+    .form-title::after {
+      content: "";
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #e2d9d4;
+      background: #fff;
+      border-radius: 10px;
+      min-height: 58px;
+      padding: 14px 16px;
+      font-size: 17px;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(122, 30, 44, 0.45);
+      box-shadow: 0 0 0 3px rgba(122, 30, 44, 0.08);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bordo);
+      outline-offset: 3px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .service { cursor: pointer; }
+
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    textarea {
+      min-height: 134px;
+      resize: vertical;
+    }
+
+    .submit {
+      width: 100%;
+      min-height: 60px;
+      font-size: 22px;
+    }
+
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .price-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .price-card h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      color: var(--bordo);
+    }
+
+    .price-rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 16px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 10px;
+    }
+
+    .price-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .price-row .label { color: var(--muted); flex: 1; }
+    .price-row .val { color: var(--text); font-weight: 600; white-space: nowrap; }
+
+    .price-note {
+      margin-top: 20px;
+      font-size: 15px;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    @media (max-width: 1080px) {
+      .prices { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .prices { grid-template-columns: 1fr; }
+    }
+
+    .footer-band {
+      margin-top: 40px;
+      background: var(--bordo);
+      color: #fff;
+    }
+
+    .footer-main {
+      padding: 40px 0 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1.2fr 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+
+    .footer-tagline {
+      margin-top: 12px;
+      font-size: 15px;
+      opacity: 0.7;
+    }
+
+    .contacts {
+      display: grid;
+      gap: 8px;
+      font-size: 17px;
+    }
+
+    .contacts-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+      margin-bottom: 4px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 16px;
+      opacity: 0.85;
+      transition: opacity .15s;
+    }
+
+    .footer-col ul a:hover { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      opacity: 0.65;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .15s;
+    }
+
+    .social:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .why,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero-media { min-height: 420px; }
+      form { grid-template-columns: 1fr 1fr; }
+      .span-3 { grid-column: span 2; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(var(--container), calc(100% - 28px)); }
+      .nav { min-height: 78px; }
+      .logo-mark { font-size: 28px; }
+      .logo-tag { font-size: 13px; margin-left: 8px; }
+      .btn { width: 100%; font-size: 18px; padding: 14px 22px; }
+      .hero { padding-top: 18px; }
+      .hero-copy { padding: 12px 0 0; }
+      .hero-media { min-height: 320px; }
+      .services { grid-template-columns: 1fr; }
+      .service + .service::before { display: none; }
+      .service { padding-inline: 0; }
+      form { grid-template-columns: 1fr; }
+      .span-2, .span-3 { grid-column: span 1; }
+      .section-title::before,
+      .section-title::after,
+      .form-title::after { display: none; }
+      h1 { font-size: 52px; }
+      .why-item { font-size: 20px; }
+      .footer-main { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <div class="brand"><img src="./assets/logo-b2b-v3.svg" alt="Антония" /></div>
-      <div class="menu">
-        <a href="./index.html">Главная</a>
-        <a href="./services.html">Услуги</a>
-        <a href="./pricing.html">Цены</a>
-        <a href="./contacts.html">Контакты</a>
-      </div>
-      <a class="btn primary" href="./contacts.html">Рассчитать стоимость</a>
-    </div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo" aria-label="Антония">
+        <img src="./assets/logo.png" alt="Антония — уборка с улыбкой!" />
+      </a>
 
-    <div class="hero">
-      <div>
-        <h1 class="h1">Клининг для офисов и коммерческих объектов в Минске</h1>
-        <p class="sub">Для корпоративных клиентов: договор, регламенты и чек‑листы, контроль качества, стабильный персонал. Запуск за 24–48 часов.</p>
-        <div class="cta">
-          <a class="btn primary" href="./contacts.html">Рассчитать стоимость</a>
-          <a class="btn secondary" href="./services.html">Посмотреть услуги</a>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#about">О компании</a>
+        <a href="#prices">Цены</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#lead" class="btn btn-ghost">Заказать уборку <span class="arrow">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Клининг для бизнеса · Минск</div>
+          <h1 class="serif">Убираем офисы и склады с 1996 года</h1>
+          <p>Офисы, склады, торговые помещения. Договор, регламенты, стабильная команда.</p>
+          <div>
+            <a href="#lead" class="btn btn-primary">Связаться с нами <span class="arrow">→</span></a>
+          </div>
         </div>
-        <div class="pillrow">
-          <div class="pill">С 1996 года</div>
-          <div class="pill">Работа по договору</div>
-          <div class="pill">Чек‑листы контроля</div>
-          <div class="pill">Замена персонала</div>
+        <div class="hero-media">
+          <img src="./assets/hero.png" alt="Команда Антония за работой" />
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="k">Быстрый запрос</div>
-        <div class="v">Рассчитать стоимость</div>
-        <ul>
-          <li>Тип объекта (офис/БЦ/склад)</li>
-          <li>Площадь и график</li>
-          <li>Контакт</li>
-        </ul>
-        <div class="hr"></div>
-        <div class="note">Сделаем расчёт после короткого брифа. Без «простынь» и лишних созвонов.</div>
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title serif">Наши услуги</h2>
+        <div class="services">
+          <article class="service">
+            <div class="icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3 class="serif">Уборка офисов</h3>
+            <p>Ежедневная и генеральная уборка офисных помещений.</p>
+          </article>
+          <article class="service">
+            <div class="icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="serif">Обслуживание складов</h3>
+            <p>Профессиональная уборка складских и производственных помещений.</p>
+          </article>
+          <article class="service">
+            <div class="icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="serif">Мойка окон</h3>
+            <p>Чистые окна и витрины без разводов и следов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title serif">Почему выбирают Антония для B2B</h2>
+        <div class="why">
+          <div class="why-list">
+            <div class="why-item"><div class="why-badge">✓</div><div>Опыт с 1996 года.</div></div>
+            <div class="why-item"><div class="why-badge">✓</div><div>Надежная и профессиональная команда.</div></div>
+            <div class="why-item"><div class="why-badge">✓</div><div>Экологичные решения.</div></div>
+            <div class="why-item"><div class="why-badge">✓</div><div>Индивидуальные корпоративные планы.</div></div>
+          </div>
+          <div class="why-media" aria-label="Интерьер бизнес-центра"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices" class="section">
+      <div class="container">
+        <h2 class="section-title serif">Цены</h2>
+        <div class="prices">
+
+          <div class="price-card">
+            <h3 class="serif">Регулярная уборка офиса</h3>
+            <div class="price-rows">
+              <div class="price-row"><span class="label">Ежедневная / по графику</span><span class="val">от 0,04 руб./м²</span></div>
+              <div class="price-row"><span class="label">Химчистка ковров</span><span class="val">от 3 руб./м²</span></div>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <h3 class="serif">Генеральная уборка</h3>
+            <div class="price-rows">
+              <div class="price-row"><span class="label">Офис, склад, торговое помещение</span><span class="val">от 3 руб./м²</span></div>
+              <div class="price-row"><span class="label">Мойка окон и витрин</span><span class="val">от 1 руб./м²</span></div>
+              <div class="price-row"><span class="label">Сантехника</span><span class="val">от 3 руб./ед.</span></div>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <h3 class="serif">После ремонта / стройки</h3>
+            <div class="price-rows">
+              <div class="price-row"><span class="label">Мытьё полов</span><span class="val">от 1,95 руб./м²</span></div>
+              <div class="price-row"><span class="label">Стены и потолок</span><span class="val">от 1–1,50 руб./м²</span></div>
+              <div class="price-row"><span class="label">Двери, радиаторы</span><span class="val">от 2 руб./ед.</span></div>
+              <div class="price-row"><span class="label">Плинтусы</span><span class="val">от 1 руб./м.п.</span></div>
+            </div>
+          </div>
+
+        </div>
+        <p class="price-note">Окончательная стоимость определяется при осмотре объекта. Выезд специалиста — бесплатно.</p>
+      </div>
+    </section>
+
+    <section id="lead" class="section">
+      <div class="container">
+        <div class="form-wrap">
+          <h2 class="form-title serif">Запросить корпоративное предложение</h2>
+          <form>
+            <div class="form-field">
+              <label for="f-name">Имя *</label>
+              <input id="f-name" type="text" placeholder="Иван Иванов" required />
+            </div>
+            <div class="form-field">
+              <label for="f-company">Компания *</label>
+              <input id="f-company" type="text" placeholder="ООО «Название»" required />
+            </div>
+            <div class="form-field">
+              <label for="f-email">Email *</label>
+              <input id="f-email" type="email" placeholder="ivan@company.by" required />
+            </div>
+            <div class="form-field span-2">
+              <label for="f-phone">Телефон *</label>
+              <input id="f-phone" type="tel" placeholder="+375 29 000-00-00" required />
+            </div>
+            <div class="form-field">
+              <label for="f-service">Тип услуги</label>
+              <select id="f-service">
+                <option value="">Выберите услугу</option>
+                <option>Регулярная уборка офиса</option>
+                <option>Генеральная уборка</option>
+                <option>Уборка склада</option>
+                <option>Мойка окон</option>
+                <option>Уборка после ремонта</option>
+                <option>Другое</option>
+              </select>
+            </div>
+            <div class="form-field span-2">
+              <label for="f-msg">Сообщение</label>
+              <textarea id="f-msg" placeholder="Площадь, адрес, пожелания по графику..."></textarea>
+            </div>
+            <button class="btn btn-primary submit span-3" type="submit">Отправить запрос <span class="arrow">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts" class="footer-band">
+    <div class="container">
+      <div class="footer-main">
+
+        <div>
+          <a href="#" aria-label="Антония">
+            <div class="footer-logo-wrap">
+              <img src="./assets/logo.png" alt="Антония — уборка с улыбкой!" />
+            </div>
+          </a>
+          <div class="footer-tagline">Профессиональный клининг для бизнеса с 1996 года</div>
+        </div>
+
+        <div class="contacts">
+          <div class="contacts-label">Контакты</div>
+          <div>+375 17 307-19-35</div>
+          <div>+375 29 362-06-82</div>
+          <div>clean@antonia.by</div>
+          <div>220040, Минск, ул. Восточная, д. 33, к. 1</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#services">Уборка офисов</a></li>
+            <li><a href="#services">Обслуживание складов</a></li>
+            <li><a href="#services">Мойка окон</a></li>
+            <li><a href="#services">Уборка после ремонта</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#lead">Заказать уборку</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2025 ИЧСУП «Антония». УНП 101015937. Все права защищены.</div>
+        <div class="socials" aria-label="Социальные сети">
+          <a href="#" class="social">in</a>
+          <a href="#" class="social">f</a>
+          <a href="#" class="social">ig</a>
+        </div>
       </div>
     </div>
-
-    <div class="section" id="services">
-      <h2 class="h2">Услуги для бизнеса</h2>
-      <div class="grid">
-        <div class="card"><div class="k">Регулярно</div><div class="v">Уборка офисов</div><small>Ежедневно/через день/по графику</small></div>
-        <div class="card"><div class="k">Разово</div><div class="v">После ремонта</div><small>Смета по объекту</small></div>
-        <div class="card"><div class="k">Стекло</div><div class="v">Окна и фасады</div><small>Внутри и снаружи</small></div>
-        <div class="card"><div class="k">Сезонно</div><div class="v">Территории / снег</div><small>Обслуживание по договору</small></div>
-      </div>
-      <div class="hr"></div>
-      <small>Сервисные работы (погрузчик/земляные/газон) — отдельной страницей, чтобы не мешать продаже клининга.</small>
-    </div>
-
-    <div class="section">
-      <h2 class="h2">Как начинаем работу</h2>
-      <ul>
-        <li>Заявка → уточнение объекта → расчёт и договор</li>
-        <li>Запуск работ, регламенты и чек‑листы</li>
-        <li>Контроль качества и отчётность</li>
-      </ul>
-    </div>
-
-    <div class="section">
-      <h2 class="h2">Почему нам доверяют</h2>
-      <div class="grid">
-        <div class="card"><div class="k">Стабильность</div><div class="v">С 1996 года</div></div>
-        <div class="card"><div class="k">Юридически</div><div class="v">Договор</div></div>
-        <div class="card"><div class="k">Качество</div><div class="v">Чек‑листы</div></div>
-        <div class="card"><div class="k">Сервис</div><div class="v">Замены</div></div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2 class="h2">Кейсы</h2>
-      <p class="sub">Добавим 3–5 кейсов с цифрами: площадь, график, команда, сроки запуска, фото и отзыв.</p>
-    </div>
-
-    <div class="footer">
-      MVP прототип. Дальше: финальный дизайн, кейсы, SEO, формы/CRM.
-      <div class="hr"></div>
-      <small>Работаем с корпоративными клиентами. С 1996 года (подтвердить фактами/кейсам).</small>
-    </div>
-  </div>
+  </footer>
 </body>
 </html>
