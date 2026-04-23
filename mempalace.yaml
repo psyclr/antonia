@@ -1,0 +1,35 @@
+wing: antonia
+rooms:
+- name: content
+  description: Files from content/
+  keywords:
+  - content
+  - content
+- name: documentation
+  description: Files from docs/
+  keywords:
+  - documentation
+  - docs
+- name: plan
+  description: Files from plan/
+  keywords:
+  - plan
+  - plan
+- name: scripts
+  description: Files from scripts/
+  keywords:
+  - scripts
+  - scripts
+- name: testing
+  description: Files from tests/
+  keywords:
+  - testing
+  - tests
+- name: design
+  description: Files from assets/
+  keywords:
+  - design
+  - assets
+- name: general
+  description: Files that don't fit other rooms
+  keywords: []
